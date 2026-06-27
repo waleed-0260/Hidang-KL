@@ -1,26 +1,84 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Font stacks */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-fraunces);
+
+  /* shadcn token pass-throughs */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+
+  /* ── Hidang KL brand palette ── */
+  --color-wood:        #6B4226;
+  --color-wood-light:  #8B5A2B;
+  --color-terracotta:  #A8492E;
+  --color-terra-dark:  #8A3820;
+  --color-cream:       #F5EDE0;
+  --color-cream-dark:  #EBD9C4;
+  --color-sage:        #6B7752;
+  --color-charcoal:    #3A2A1F;
+  --color-charcoal-lt: #5C4033;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── shadcn overridden to match Hidang KL ── */
+:root {
+  --background:            #F5EDE0;
+  --foreground:            #3A2A1F;
+  --card:                  #FDFAF6;
+  --card-foreground:       #3A2A1F;
+  --popover:               #FDFAF6;
+  --popover-foreground:    #3A2A1F;
+  --primary:               #A8492E;
+  --primary-foreground:    #F5EDE0;
+  --secondary:             #EBD9C4;
+  --secondary-foreground:  #3A2A1F;
+  --muted:                 #EBD9C4;
+  --muted-foreground:      #5C4033;
+  --accent:                #6B7752;
+  --accent-foreground:     #F5EDE0;
+  --destructive:           oklch(0.577 0.245 27.325);
+  --border:                #D9C9B5;
+  --input:                 #D9C9B5;
+  --ring:                  #A8492E;
+  --radius:                0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-cream text-charcoal;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), Georgia, serif;
+  }
 }
